@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Bookmark } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -17,6 +16,7 @@ export default function LoginPage() {
   const supabase = createClient();
 
   useEffect(() => {
+    setIsSignUp(new URLSearchParams(window.location.search).get('mode') === 'signup');
     supabase.auth.getUser().then(({ data: { user } }) => {
       setIsGuest(user?.is_anonymous === true);
     });
@@ -90,7 +90,7 @@ export default function LoginPage() {
           <div className="flex items-center gap-3">
             <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-accent-400 to-accent-600 shadow-soft flex items-center justify-center">
               <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/20 to-transparent" />
-              <Bookmark className="w-5 h-5 text-white relative z-10" />
+              <span className="font-display font-bold text-lg text-white relative z-10">R</span>
             </div>
             <span className="font-display font-bold text-xl text-surface-900 dark:text-surface-100">
               Recollect
@@ -141,7 +141,7 @@ export default function LoginPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 text-sm placeholder:text-surface-400 focus-ring transition-colors duration-200"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 text-sm placeholder:text-surface-400 outline-none focus:focus-ring transition-colors duration-200"
                   placeholder="you@example.com"
                   required
                 />
@@ -156,7 +156,7 @@ export default function LoginPage() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 text-sm placeholder:text-surface-400 focus-ring transition-colors duration-200"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 text-sm placeholder:text-surface-400 outline-none focus:focus-ring transition-colors duration-200"
                   placeholder="At least 6 characters"
                   required
                   minLength={6}
