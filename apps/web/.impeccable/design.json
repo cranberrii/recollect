@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T09:03:39.618809+00:00",
+  "title": "Design System: Recollect",
+  "extensions": {
+    "colorMeta": {
+      "amber": {
+        "role": "primary",
+        "displayName": "Lamplight Amber",
+        "canonical": "#F59E0B",
+        "tonalRamp": [
+          "#78350F",
+          "#92400E",
+          "#B45309",
+          "#D97706",
+          "#F59E0B",
+          "#FBBF24",
+          "#FCD34D",
+          "#FDE68A",
+          "#FEF3C7",
+          "#FFFBEB"
+        ]
+      },
+      "amber-bright": {
+        "role": "primary",
+        "displayName": "Bright Amber",
+        "canonical": "#FBBF24",
+        "tonalRamp": [
+          "#78350F",
+          "#92400E",
+          "#B45309",
+          "#D97706",
+          "#F59E0B",
+          "#FBBF24",
+          "#FCD34D",
+          "#FDE68A",
+          "#FEF3C7",
+          "#FFFBEB"
+        ]
+      },
+      "amber-ink": {
+        "role": "primary",
+        "displayName": "Amber Ink",
+        "canonical": "#B45309",
+        "tonalRamp": [
+          "#78350F",
+          "#92400E",
+          "#B45309",
+          "#D97706",
+          "#F59E0B",
+          "#FBBF24",
+          "#FCD34D",
+          "#FDE68A",
+          "#FEF3C7",
+          "#FFFBEB"
+        ]
+      },
+      "amber-highlight": {
+        "role": "primary",
+        "displayName": "Highlighter Amber",
+        "canonical": "#FDE68A",
+        "tonalRamp": [
+          "#78350F",
+          "#92400E",
+          "#B45309",
+          "#D97706",
+          "#F59E0B",
+          "#FBBF24",
+          "#FCD34D",
+          "#FDE68A",
+          "#FEF3C7",
+          "#FFFBEB"
+        ]
+      },
+      "sage-ink": {
+        "role": "secondary",
+        "displayName": "Herbarium Sage",
+        "canonical": "#3E4D3E",
+        "tonalRamp": [
+          "#2D372D",
+          "#344034",
+          "#3E4D3E",
+          "#4B5E4B",
+          "#5F755F",
+          "#7A907A",
+          "#A3B2A3",
+          "#C7D0C7",
+          "#E3E7E3",
+          "#F6F7F6"
+        ]
+      },
+      "sage-wash": {
+        "role": "secondary",
+        "displayName": "Sage Wash",
+        "canonical": "#E3E7E3",
+        "tonalRamp": [
+          "#2D372D",
+          "#344034",
+          "#3E4D3E",
+          "#4B5E4B",
+          "#5F755F",
+          "#7A907A",
+          "#A3B2A3",
+          "#C7D0C7",
+          "#E3E7E3",
+          "#F6F7F6"
+        ]
+      },
+      "stone-ground": {
+        "role": "neutral",
+        "displayName": "Stone Ground",
+        "canonical": "#FAFAF9",
+        "tonalRamp": [
+          "#0C0A09",
+          "#1C1917",
+          "#292524",
+          "#44403C",
+          "#57534E",
+          "#78716C",
+          "#A8A29E",
+          "#D6D3D1",
+          "#E7E5E4",
+          "#F5F5F4",
+          "#FAFAF9"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0C0A09",
+          "#1C1917",
+          "#292524",
+          "#44403C",
+          "#57534E",
+          "#78716C",
+          "#A8A29E",
+          "#D6D3D1",
+          "#E7E5E4",
+          "#F5F5F4",
+          "#FAFAF9"
+        ]
+      },
+      "stone-hairline": {
+        "role": "neutral",
+        "displayName": "Hairline Stone",
+        "canonical": "#E7E5E4",
+        "tonalRamp": [
+          "#0C0A09",
+          "#1C1917",
+          "#292524",
+          "#44403C",
+          "#57534E",
+          "#78716C",
+          "#A8A29E",
+          "#D6D3D1",
+          "#E7E5E4",
+          "#F5F5F4",
+          "#FAFAF9"
+        ]
+      },
+      "stone-quiet": {
+        "role": "neutral",
+        "displayName": "Quiet Stone",
+        "canonical": "#A8A29E",
+        "tonalRamp": [
+          "#0C0A09",
+          "#1C1917",
+          "#292524",
+          "#44403C",
+          "#57534E",
+          "#78716C",
+          "#A8A29E",
+          "#D6D3D1",
+          "#E7E5E4",
+          "#F5F5F4",
+          "#FAFAF9"
+        ]
+      },
+      "stone-muted": {
+        "role": "neutral",
+        "displayName": "Muted Stone",
+        "canonical": "#78716C",
+        "tonalRamp": [
+          "#0C0A09",
+          "#1C1917",
+          "#292524",
+          "#44403C",
+          "#57534E",
+          "#78716C",
+          "#A8A29E",
+          "#D6D3D1",
+          "#E7E5E4",
+          "#F5F5F4",
+          "#FAFAF9"
+        ]
+      },
+      "stone-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Stone",
+        "canonical": "#57534E",
+        "tonalRamp": [
+          "#0C0A09",
+          "#1C1917",
+          "#292524",
+          "#44403C",
+          "#57534E",
+          "#78716C",
+          "#A8A29E",
+          "#D6D3D1",
+          "#E7E5E4",
+          "#F5F5F4",
+          "#FAFAF9"
+        ]
+      },
+      "stone-ink": {
+        "role": "neutral",
+        "displayName": "Stone Ink",
+        "canonical": "#1C1917",
+        "tonalRamp": [
+          "#0C0A09",
+          "#1C1917",
+          "#292524",
+          "#44403C",
+          "#57534E",
+          "#78716C",
+          "#A8A29E",
+          "#D6D3D1",
+          "#E7E5E4",
+          "#F5F5F4",
+          "#FAFAF9"
+        ]
+      },
+      "stone-hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline Stone (dark)",
+        "canonical": "#292524",
+        "tonalRamp": [
+          "#0C0A09",
+          "#1C1917",
+          "#292524",
+          "#44403C",
+          "#57534E",
+          "#78716C",
+          "#A8A29E",
+          "#D6D3D1",
+          "#E7E5E4",
+          "#F5F5F4",
+          "#FAFAF9"
+        ]
+      },
+      "stone-night": {
+        "role": "neutral",
+        "displayName": "Night Stone",
+        "canonical": "#0C0A09",
+        "tonalRamp": [
+          "#0C0A09",
+          "#1C1917",
+          "#292524",
+          "#44403C",
+          "#57534E",
+          "#78716C",
+          "#A8A29E",
+          "#D6D3D1",
+          "#E7E5E4",
+          "#F5F5F4",
+          "#FAFAF9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The landing headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page and card headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Bookmark titles, enriched card title, sidebar wordmark."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Summaries and descriptions."
+      },
+      "body-lead": {
+        "displayName": "Body lead",
+        "purpose": "The single paragraph under a display headline, max ~34rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, nav items, form labels, links."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Domains, match scores (tabular), captions."
+      },
+      "mono-query": {
+        "displayName": "Mono query",
+        "purpose": "The typed search query in the landing query field."
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft",
+        "value": "0 2px 8px -2px rgba(0,0,0,0.05), 0 4px 16px -4px rgba(0,0,0,0.08)",
+        "purpose": "Resting inputs, panels, primary button, active nav pill and segment, logo tiles."
+      },
+      {
+        "name": "lifted",
+        "value": "0 4px 12px -2px rgba(0,0,0,0.08), 0 8px 24px -4px rgba(0,0,0,0.12)",
+        "purpose": "Hover (cards rise 2px), dropdown menus, the lit chip and enriched card."
+      },
+      {
+        "name": "glow",
+        "value": "0 0 24px -4px rgba(245,158,11,0.3)",
+        "purpose": "Sidebar logo tile hover only."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px #FAFAF9, 0 0 0 4px rgba(251,191,36,0.5)",
+        "purpose": "Shared focus ring: 2px accent-400/50 with a 2px ground-colored offset (surface-950 in dark)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Spatial and state reveals: wall chips and row shifts 700ms, enriched card 500ms."
+      },
+      {
+        "name": "control",
+        "value": "200ms ease",
+        "purpose": "Button, input, toggle and hover state changes."
+      },
+      {
+        "name": "theme",
+        "value": "300ms colors",
+        "purpose": "Light/dark ground and card color transitions; card hover lift."
+      },
+      {
+        "name": "caret",
+        "value": "caret 1.1s steps(1) infinite",
+        "purpose": "Blinking 1px amber caret in the query field; static under reduced motion."
+      },
+      {
+        "name": "slide-up",
+        "value": "slideUp 0.5s ease-out forwards",
+        "purpose": "Entry of login logo/card and list cards (staggered 30ms per card)."
+      },
+      {
+        "name": "scale-in",
+        "value": "scaleIn 0.2s ease-out forwards",
+        "purpose": "Dropdown menu open."
+      },
+      {
+        "name": "fade-in",
+        "value": "fadeIn 0.5s ease-out forwards",
+        "purpose": "Disclosure content (sidebar collections)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Show final state; transitions disabled (motion-reduce:transition-none)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one amber action per view.",
+      "html": "<button class=\"ds-btn-primary\">Try it, no account needed</button>",
+      "css": ".ds-btn-primary{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;height:48px;padding:0 28px;border:none;border-radius:12px;background:#F59E0B;color:#0C0A09;font-weight:600;font-size:15px;box-shadow:0 2px 8px -2px rgba(0,0,0,0.05),0 4px 16px -4px rgba(0,0,0,0.08);cursor:pointer;transition:background-color 200ms,box-shadow 200ms,transform 200ms}.ds-btn-primary:hover{background:#FBBF24;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08),0 8px 24px -4px rgba(0,0,0,0.12)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px #FAFAF9,0 0 0 4px rgba(251,191,36,0.5);}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions such as Continue with Google.",
+      "html": "<button class=\"ds-btn-outline\">Continue with Google</button>",
+      "css": ".ds-btn-outline{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px;border:1px solid #E7E5E4;border-radius:12px;background:#fff;color:#44403C;font-weight:500;font-size:14px;cursor:pointer;transition:all 200ms}.ds-btn-outline:hover{background:#FAFAF9;box-shadow:0 2px 8px -2px rgba(0,0,0,0.05),0 4px 16px -4px rgba(0,0,0,0.08)}.ds-btn-outline:focus-visible{outline:none;box-shadow:0 0 0 2px #FAFAF9,0 0 0 4px rgba(251,191,36,0.5);}"
+    },
+    {
+      "name": "Arrow Text Link",
+      "kind": "button",
+      "description": "Secondary text action; arrow nudges right on hover.",
+      "html": "<a href=\"#\" class=\"ds-link-arrow\">Create an account <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-link-arrow{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#292524;text-decoration:none;border-radius:6px;transition:color 150ms}.ds-link-arrow svg{transition:transform 200ms}.ds-link-arrow:hover{color:#B45309}.ds-link-arrow:hover svg{transform:translateX(2px)}.ds-link-arrow:focus-visible{outline:none;box-shadow:0 0 0 2px #FAFAF9,0 0 0 4px rgba(251,191,36,0.5);}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Login and form fields.",
+      "html": "<label class=\"ds-label\" for=\"ds-email\">Email</label><input id=\"ds-email\" class=\"ds-input\" placeholder=\"you@example.com\">",
+      "css": ".ds-label{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;display:block;font-size:14px;font-weight:500;color:#44403C;margin-bottom:6px}.ds-input{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;width:100%;padding:10px 14px;border:1px solid #E7E5E4;border-radius:12px;background:#fff;color:#1C1917;font-size:14px;transition:border-color 200ms,box-shadow 200ms}.ds-input::placeholder{color:#A8A29E}.ds-input:focus,.ds-input:focus-visible{border-color:#FBBF24;outline:none;box-shadow:0 0 0 2px #FEF3C7}"
+    },
+    {
+      "name": "Query Field",
+      "kind": "input",
+      "refersTo": "query-field",
+      "description": "Mono search line with blinking amber caret (landing demo).",
+      "html": "<div class=\"ds-query\"><span class=\"ds-query-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg></span><span class=\"ds-query-text\">essay saying one file is enough of a database<span class=\"ds-caret\"></span></span></div>",
+      "css": ".ds-query{display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:14px 16px;border:1px solid #E7E5E4;border-radius:12px;background:#fff;box-shadow:0 2px 8px -2px rgba(0,0,0,0.05),0 4px 16px -4px rgba(0,0,0,0.08);max-width:30rem}.ds-query-icon{color:#A8A29E;flex-shrink:0;margin-top:1px}.ds-query-text{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;line-height:18px;color:#292524}.ds-caret{display:inline-block;vertical-align:-3px;margin-left:1px;width:1px;height:16px;background:#F59E0B;animation:ds-caret 1.1s steps(1) infinite}@keyframes ds-caret{0%,100%{opacity:1}50%{opacity:0}}@media (prefers-reduced-motion:reduce){.ds-caret{animation:none}}"
+    },
+    {
+      "name": "Link Chip",
+      "kind": "chip",
+      "refersTo": "link-chip",
+      "description": "Saved-link pill in the wall; hover shows the lit state.",
+      "html": "<div class=\"ds-chip\"><span class=\"ds-chip-dot\"></span><span class=\"ds-chip-title\">Choose Boring Technology</span><span class=\"ds-chip-domain\">mcfunley.com</span></div> <div class=\"ds-chip ds-chip-lit\"><span class=\"ds-chip-dot\"></span><span class=\"ds-chip-title\">Consider SQLite</span><span class=\"ds-chip-domain\">wesleyac.com</span></div>",
+      "css": ".ds-chip{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid #E7E5E4;border-radius:9999px;background:rgba(255,255,255,0.7);color:#78716C;font-size:13px;white-space:nowrap;transition:all 700ms cubic-bezier(0.16,1,0.3,1)}.ds-chip-dot{width:6px;height:6px;border-radius:9999px;background:#D6D3D1}.ds-chip-domain{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#A8A29E}.ds-chip-lit,.ds-chip:hover{background:#F59E0B;border-color:#F59E0B;color:#0C0A09;font-weight:600;transform:translateY(-2px) scale(1.04);box-shadow:0 4px 12px -2px rgba(0,0,0,0.08),0 8px 24px -4px rgba(0,0,0,0.12)}.ds-chip-lit .ds-chip-dot,.ds-chip:hover .ds-chip-dot{background:#0C0A09}.ds-chip-lit .ds-chip-domain,.ds-chip:hover .ds-chip-domain{color:#1C1917;font-weight:400}"
+    },
+    {
+      "name": "Category Tag",
+      "kind": "chip",
+      "refersTo": "category-tag",
+      "description": "AI-assigned category (sage) and search-matched category (amber).",
+      "html": "<span class=\"ds-tag\">databases</span> <span class=\"ds-pill\">architecture</span> <span class=\"ds-pill ds-pill-match\">matched</span>",
+      "css": ".ds-tag{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;display:inline-block;padding:4px 10px;border-radius:6px;background:#E3E7E3;color:#3E4D3E;font-size:12px;font-weight:500}.ds-pill{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;padding:2px 8px;border-radius:9999px;background:#F6F7F6;color:#3E4D3E;border:1px solid #C7D0C7;font-size:12px;font-weight:500}.ds-pill-match{background:#FFFBEB;color:#B45309;border-color:#FDE68A}"
+    },
+    {
+      "name": "Enriched Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The found bookmark: title, mono score and domain, summary, sage tags.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-head\"><p class=\"ds-card-title\">Consider SQLite</p><p class=\"ds-card-score\">89% match</p></div><p class=\"ds-card-domain\">wesleyac.com</p><p class=\"ds-card-summary\">Argues a single SQLite file can serve most web apps in production, with simpler operations and fewer moving parts than a client-server database.</p><div class=\"ds-card-tags\"><span class=\"ds-card-tag\">databases</span><span class=\"ds-card-tag\">architecture</span></div></div>",
+      "css": ".ds-card{width:min(23rem,100%);padding:20px;border:1px solid #E7E5E4;border-radius:16px;background:#fff;box-shadow:0 4px 12px -2px rgba(0,0,0,0.08),0 8px 24px -4px rgba(0,0,0,0.12)}.ds-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.ds-card p{margin:0}.ds-card-title{font-family:'Fraunces',ui-serif,Georgia,serif;font-weight:600;font-size:18px;line-height:1.375;color:#1C1917}.ds-card-score{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-variant-numeric:tabular-nums;color:#B45309;flex-shrink:0}.ds-card-domain{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#78716C;margin-top:2px!important}.ds-card-summary{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:1.625;color:#57534E;margin-top:12px!important}.ds-card-tags{display:flex;gap:6px;margin-top:16px}.ds-card-tag{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;padding:4px 10px;border-radius:6px;background:#E3E7E3;color:#3E4D3E;font-size:12px;font-weight:500}"
+    },
+    {
+      "name": "Sidebar Nav",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Nav items; active is an inverted stone pill with amber icon.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-item ds-nav-active\"><span class=\"ds-nav-icon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"/></svg></span>All Bookmarks<span class=\"ds-nav-count\">42</span></a><a href=\"#\" class=\"ds-nav-item\"><span class=\"ds-nav-icon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"/></svg></span>Reading List</a></nav>",
+      "css": ".ds-nav{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;gap:2px;width:232px;padding:12px;background:#fff;border-right:1px solid #E7E5E4}.ds-nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:#57534E;font-size:14px;font-weight:500;text-decoration:none;transition:all 200ms ease-out}.ds-nav-icon{color:#A8A29E;display:inline-flex}.ds-nav-item:hover{background:#F5F5F4;color:#1C1917}.ds-nav-item:focus-visible{outline:none;box-shadow:0 0 0 2px #FAFAF9,0 0 0 4px rgba(251,191,36,0.5);}.ds-nav-active,.ds-nav-active:hover{background:#1C1917;color:#fff;box-shadow:0 2px 8px -2px rgba(0,0,0,0.05),0 4px 16px -4px rgba(0,0,0,0.08)}.ds-nav-active .ds-nav-icon{color:#FBBF24}.ds-nav-count{margin-left:auto;font-size:12px;padding:2px 8px;border-radius:9999px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8)}"
+    },
+    {
+      "name": "Brand Tile",
+      "kind": "custom",
+      "description": "Fraunces bold R on amber gradient tile beside the Fraunces wordmark.",
+      "html": "<a href=\"#\" class=\"ds-brand\"><span class=\"ds-brand-tile\">R</span><span class=\"ds-brand-word\">Recollect</span></a>",
+      "css": ".ds-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.ds-brand-tile{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',ui-serif,Georgia,serif;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(to bottom right,#FBBF24,#D97706);transition:box-shadow 300ms}.ds-brand:hover .ds-brand-tile{box-shadow:0 0 24px -4px rgba(245,158,11,0.3)}.ds-brand-word{font-family:'Fraunces',ui-serif,Georgia,serif;font-weight:700;font-size:18px;color:#1C1917}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Reading Room Card Catalogue",
+    "overview": "Recollect is a warm, quiet room of saved things. The ground is pale stone in light mode and near-black stone in dark mode; content sits on white paper cards with hairline stone borders. Almost everything is low-contrast and calm, so the one thing the product has found for you can be lit in amber and read at a glance.\n\nThree typefaces split the work by voice. Fraunces, a soft optical-size serif, names things: the wordmark, page headings, bookmark titles. DM Sans carries the interface and reading text. JetBrains Mono speaks for the machine: domains, the search query, match scores. Depth is ambient and small: soft shadows at rest, a lifted shadow when something responds or is surfaced.\n\nBoth light and dark themes are first-class (class-based `dark`), and every surface, border and text color has a paired dark value. Motion is short and settles with a long exponential tail; reduced-motion users get the final state with no transitions.",
+    "keyCharacteristics": [
+      "Warm stone neutrals (Tailwind stone values) on light and dark grounds.",
+      "One amber voice for the primary action and the found item.",
+      "Sage for AI-assigned categories.",
+      "Serif names, sans interface, mono machine output.",
+      "White paper cards, hairline borders, rounded 12-16px corners.",
+      "Soft-at-rest, lifted-on-response elevation."
+    ],
+    "rules": [
+      {
+        "name": "The One Lit Thing Rule",
+        "body": "A solid amber fill marks the one primary action or the one found item on screen. Navigation selection does not use amber fill; it uses an inverted stone pill with an amber icon.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Stone Rule",
+        "body": "Neutrals come from the surface (stone) scale. Cool grays are not used for grounds, text or borders.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Text on Amber Rule",
+        "body": "Amber fills carry near-black stone text (surface-950), which is what keeps the amber button and lit chip legible.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Names Things Rule",
+        "body": "Fraunces is for names: the wordmark, headings and bookmark titles. Body text, buttons and labels stay in DM Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is the Machine Rule",
+        "body": "URLs, domains, queries and scores are set in JetBrains Mono so the reader can tell system output from prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Soft at Rest, Lifted on Response Rule",
+        "body": "Resting surfaces get Soft or nothing; Lifted is reserved for hover, open menus, and what the product has just surfaced.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep one solid amber fill per view: the primary action, or the one item the product found.",
+      "**Do** put near-black stone (surface-950) text on amber fills, and use accent-700 (accent-400 in dark mode) when amber is text.",
+      "**Do** set domains, queries and match scores in JetBrains Mono, with tabular numerals for scores.",
+      "**Do** give every color a paired `dark:` value; grounds are surface-50 and surface-950.",
+      "**Do** use Soft at rest and Lifted on response, with paper cards on hairline stone borders.",
+      "**Do** ease spatial and state changes with out-expo (`cubic-bezier(0.16, 1, 0.3, 1)`), 500-700ms for reveals and 200ms for controls, and honor `prefers-reduced-motion` by showing the final state.",
+      "**Do** use the shared focus ring on every interactive element."
+    ],
+    "donts": [
+      "**Don't** use Tailwind's default `amber-*`, `gray-*` or `slate-*` names where `accent-*`, `surface-*` or `ink-*` exist; the values may match, but the system's names are the contract.",
+      "**Don't** set body copy, buttons or labels in Fraunces, or headings and titles in DM Sans.",
+      "**Don't** put white text on amber.",
+      "**Don't** use colored shadows; the only exception is the amber glow on the logo tile hover.",
+      "**Don't** put small uppercase tracked labels above headings. Uppercase tracking belongs only to the sidebar's collapsible group header."
+    ]
+  }
+}

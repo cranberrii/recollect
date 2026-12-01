@@ -76,7 +76,11 @@ module.exports = {
         'lifted': '0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 8px 24px -4px rgba(0, 0, 0, 0.12)',
         'glow': '0 0 24px -4px rgba(245, 158, 11, 0.3)',
       },
+      transitionTimingFunction: {
+        'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
       animation: {
+        'caret': 'caret 1.1s steps(1) infinite',
         'fade-in': 'fadeIn 0.5s ease-out forwards',
         'slide-up': 'slideUp 0.5s ease-out forwards',
         'slide-in-left': 'slideInLeft 0.3s ease-out forwards',
@@ -85,6 +89,10 @@ module.exports = {
         'shimmer': 'shimmer 2s linear infinite',
       },
       keyframes: {
+        caret: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0' },
+        },
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },

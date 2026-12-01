@@ -56,3 +56,7 @@ coverage/
 .cache/
 
 .claude
+# Local tooling artifacts
+.playwright-mcp/
+apps/web/.impeccable/review/
+apps/web/.impeccable/mocks/
