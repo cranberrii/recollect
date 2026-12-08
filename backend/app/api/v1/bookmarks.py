@@ -70,7 +70,7 @@ async def list_bookmarks(
     return response.data
 
 
-MAX_BOOKMARKS = 50
+MAX_BOOKMARKS = 250
 MAX_BOOKMARKS_GUEST = 10
 
 
