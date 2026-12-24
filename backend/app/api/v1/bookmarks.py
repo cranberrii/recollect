@@ -122,14 +122,23 @@ async def _process_bookmark_ai(
             if isinstance(enrichment, Exception):
                 logger.error(f"AI generation failed for {bookmark_id}: {enrichment}")
             else:
-                if enrichment.summary:
+                # Leave out empty values so a poor result never erases a stored one.
+                fields = {
+                    key: value
+                    for key, value in {
+                        "summary": enrichment.summary,
+                        "topic": enrichment.topic,
+                    }.items()
+                    if value
+                }
+                if fields:
                     try:
-                        supabase.table("bookmarks").update(
-                            {"summary": enrichment.summary}
-                        ).eq("id", bookmark_id).execute()
-                        logger.info(f"Summary saved for {bookmark_id}")
+                        supabase.table("bookmarks").update(fields).eq(
+                            "id", bookmark_id
+                        ).execute()
+                        logger.info(f"Saved {', '.join(fields)} for {bookmark_id}")
                     except Exception as e:
-                        logger.error(f"Summary save failed for {bookmark_id}: {e}")
+                        logger.error(f"Summary/topic save failed for {bookmark_id}: {e}")
 
                 try:
                     if delete_existing_categories:
@@ -159,10 +168,10 @@ async def _process_bookmark_ai(
 
     if isinstance(embedding, list):
         try:
-            supabase.table("bookmark_embeddings").upsert({
-                "bookmark_id": bookmark_id,
-                "embedding": embedding,
-            }).execute()
+            supabase.table("bookmark_embeddings").upsert(
+                {"bookmark_id": bookmark_id, "embedding": embedding},
+                on_conflict="bookmark_id",
+            ).execute()
             logger.info(f"Embedding saved for {bookmark_id}")
         except Exception as e:
             logger.error(f"Embedding save failed for {bookmark_id}: {e}")

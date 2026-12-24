@@ -61,7 +61,35 @@ class TestProcessBookmarkAI:
         mock_enrich.assert_awaited_once_with(
             title="Title", description="Description", content="Content"
         )
-        supabase.table("bookmark_embeddings").upsert.assert_called_once()
+        supabase.table("bookmark_embeddings").upsert.assert_called_once_with(
+            {"bookmark_id": "bookmark-1", "embedding": [0.1, 0.2]},
+            on_conflict="bookmark_id",
+        )
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        ("enrichment", "expected"),
+        [
+            (BookmarkEnrichment("S", [], "Other"), [{"summary": "S", "topic": "Other"}]),
+            (BookmarkEnrichment("S", [], None), [{"summary": "S"}]),
+            (RuntimeError("LLM down"), []),
+        ],
+    )
+    @patch("app.api.v1.bookmarks.get_supabase_client")
+    @patch("app.api.v1.bookmarks.get_embedding", new_callable=AsyncMock)
+    @patch("app.api.v1.bookmarks.enrich_bookmark", new_callable=AsyncMock)
+    async def test_topic_is_saved_only_when_valid(
+        self, mock_enrich, mock_embedding, mock_get_supabase, enrichment, expected
+    ):
+        """A failed run must leave the stored topic alone."""
+        mock_enrich.side_effect = [enrichment]
+        mock_embedding.return_value = [0.1]
+        supabase = mock_get_supabase.return_value
+
+        await _process_bookmark_ai("bookmark-1", "user-1", "T", "D", "C")
+
+        updates = supabase.table.return_value.update.call_args_list
+        assert [call.args[0] for call in updates] == expected
 
 
 class TestListBookmarks:

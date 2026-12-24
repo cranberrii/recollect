@@ -4,6 +4,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 
 from app.services.llm_ai import (
+    TOPICS,
+    classify_topic,
     enrich_bookmark,
     generate_categories,
     summarize_content,
@@ -46,6 +48,37 @@ class TestEnrichBookmark:
             mock_client.chat.completions.create.assert_awaited_once()
             request = mock_client.chat.completions.create.call_args.kwargs
             assert request["response_format"]["type"] == "json_schema"
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        ("returned", "expected"),
+        [('"Evaluation & benchmarking"', "Evaluation & benchmarking"), ('"Cooking"', None), ("null", None)],
+    )
+    async def test_topic_must_be_on_the_list(self, returned, expected):
+        content = f'{{"summary":"S","categories":["a"],"topic":{returned}}}'
+        response = MagicMock(choices=[MagicMock(message=MagicMock(content=content))])
+
+        with patch("app.services.llm_ai.client") as mock_client:
+            mock_client.chat.completions.create = AsyncMock(return_value=response)
+            result = await enrich_bookmark(title="T", description="D", content="C")
+
+        assert result.topic == expected
+        request = mock_client.chat.completions.create.call_args.kwargs
+        schema = request["response_format"]["json_schema"]["schema"]
+        assert schema["properties"]["topic"]["enum"] == TOPICS
+        assert "topic" in schema["required"]
+
+
+class TestClassifyTopic:
+    @pytest.mark.asyncio
+    async def test_returns_listed_topic_only(self):
+        with patch("app.services.llm_ai.client") as mock_client:
+            for returned, expected in [("Other", "Other"), ("Cooking", None)]:
+                response = MagicMock(
+                    choices=[MagicMock(message=MagicMock(content=f'{{"topic":"{returned}"}}'))]
+                )
+                mock_client.chat.completions.create = AsyncMock(return_value=response)
+                assert await classify_topic("T", "D", "S") == expected
 
 
 class TestGenerateCategories:

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useReducer, useRef } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { SearchBar } from './search-bar';
@@ -8,6 +8,7 @@ import { AddBookmarkForm } from './add-bookmark-form';
 import { DeleteBookmarkButton } from './delete-bookmark-button';
 import { ReadingListButton } from './reading-list-button';
 import { ArchiveButton } from './archive-button';
+import { retryEnrichment } from './retry-enrichment';
 import { ExternalLink, Calendar, Sparkles } from 'lucide-react';
 import { useCollectionFilter } from '@/components/dashboard/collection-filter-context';
 
@@ -21,6 +22,7 @@ interface Bookmark {
   created_at: string;
   is_favorite: boolean;
   is_archived: boolean;
+  retried_at?: number; // set locally when the user retries AI enrichment
   tags?: string[];
   bookmark_categories?: Array<{ categories: { name: string } }>;
 }
@@ -105,20 +107,24 @@ function Pagination({ page, totalPages }: { page: number; totalPages: number }) 
   );
 }
 
-const PENDING_WINDOW_MS = 180_000;
+// Enrichment normally takes a few seconds. The backend doesn't record failures,
+// so no result by now is treated as one.
+const PENDING_WINDOW_MS = 60_000;
 
 function isEnriched(b: Pick<Bookmark, 'summary' | 'bookmark_categories'>): boolean {
   return !!b.summary && !!b.bookmark_categories && b.bookmark_categories.length > 0;
 }
 
 function isPending(b: Bookmark): boolean {
-  return !isEnriched(b) && Date.now() - new Date(b.created_at).getTime() < PENDING_WINDOW_MS;
+  const startedAt = b.retried_at ?? new Date(b.created_at).getTime();
+  return !isEnriched(b) && Date.now() - startedAt < PENDING_WINDOW_MS;
 }
 
 export function BookmarkSection({ initialBookmarks, totalBookmarks, page = 1, totalPages = 1 }: BookmarkSectionProps) {
   const [bookmarks, setBookmarks] = useState<Bookmark[]>(initialBookmarks);
   const [searchResults, setSearchResults] = useState<SearchResult[] | null>(null);
   const [isSearching, setIsSearching] = useState(false);
+  const [, rerender] = useReducer((n: number) => n + 1, 0);
   const { activeFilters } = useCollectionFilter();
 
   // Sync local state when server re-renders (e.g. after router.refresh())
@@ -138,6 +144,9 @@ export function BookmarkSection({ initialBookmarks, totalBookmarks, page = 1, to
     const supabase = createClient();
 
     const interval = setInterval(async () => {
+      // Pending turns into failed with time alone, which changes no state.
+      if (!bookmarksRef.current.every(isEnriched)) rerender();
+
       const toCheck = bookmarksRef.current.filter(isPending).map((b) => b.id);
       if (toCheck.length === 0) return;
 
@@ -156,6 +165,13 @@ export function BookmarkSection({ initialBookmarks, totalBookmarks, page = 1, to
 
     return () => clearInterval(interval);
   }, []);
+
+  const handleRetry = async (bookmark: Bookmark) => {
+    const setRetriedAt = (retried_at?: number) =>
+      setBookmarks((prev) => prev.map((b) => (b.id === bookmark.id ? { ...b, retried_at } : b)));
+    setRetriedAt(Date.now());
+    if (!(await retryEnrichment(bookmark))) setRetriedAt(undefined);
+  };
 
   const filteredBookmarks = activeFilters.size > 0
     ? bookmarks.filter((b) => {
@@ -372,6 +388,18 @@ export function BookmarkSection({ initialBookmarks, totalBookmarks, page = 1, to
                         <Sparkles className="w-4 h-4 animate-pulse text-accent-400" />
                         <span className="text-xs font-medium animate-pulse">AI enriching…</span>
                       </div>
+                    </div>
+                  )}
+                  {regularBookmark && !isEnriched(regularBookmark) && !isPending(regularBookmark) && (
+                    <div className="mt-4 pt-4 border-t border-surface-100 dark:border-surface-800 flex items-center gap-3 text-xs font-medium">
+                      <span className="text-surface-500 dark:text-surface-400">AI enrichment failed</span>
+                      <button
+                        type="button"
+                        onClick={() => handleRetry(regularBookmark)}
+                        className="rounded text-accent-700 dark:text-accent-400 hover:underline underline-offset-4 focus-visible:focus-ring"
+                      >
+                        Retry
+                      </button>
                     </div>
                   )}
                 </div>

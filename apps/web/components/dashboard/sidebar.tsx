@@ -11,6 +11,7 @@ import {
   ChevronDown,
   PanelLeftClose,
   PanelLeftOpen,
+  Waypoints,
   X,
 } from 'lucide-react';
 import { useCollectionFilter } from './collection-filter-context';
@@ -154,48 +155,62 @@ export function Sidebar({
           <NavItem
             icon={<Bookmark className="w-[18px] h-[18px]" />}
             label="All Bookmarks"
+            href="/dashboard"
             isActive={activeSection === 'all'}
             count={!collapsed ? totalBookmarks : undefined}
             collapsed={collapsed}
             onMobileClose={onMobileClose}
           />
+          <NavItem
+            icon={<Waypoints className="w-[18px] h-[18px]" />}
+            label="Knowledge Graph"
+            href="/dashboard/graph"
+            isActive={activeSection === 'graph'}
+            collapsed={collapsed}
+            onMobileClose={onMobileClose}
+          />
         </div>
 
-        {/* Divider */}
-        <div className="my-4 h-px bg-surface-100 dark:bg-surface-800" />
+        {/* Reading and Archive filter the bookmark list, which the graph page lacks */}
+        {activeSection !== 'graph' && (
+          <>
+            {/* Divider */}
+            <div className="my-4 h-px bg-surface-100 dark:bg-surface-800" />
 
-        {/* Collections Section */}
-        <div>
-          {!collapsed && (
-            <button
-              onClick={() => setCollectionsExpanded(!collectionsExpanded)}
-              className="flex items-center justify-between w-full px-3 py-2 text-xs font-semibold text-surface-400 uppercase tracking-wider hover:text-surface-600 dark:hover:text-surface-300 transition-colors"
-            >
-              <span>Collections</span>
-              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${collectionsExpanded ? '' : '-rotate-90'}`} />
-            </button>
-          )}
-          {(collectionsExpanded || collapsed) && (
-            <div className="mt-1 space-y-0.5 animate-fade-in">
-              <NavItem
-                icon={<FolderOpen className="w-[18px] h-[18px]" />}
-                label="Reading"
-                isActive={activeFilters.has('reading')}
-                onClick={() => toggleFilter('reading')}
-                collapsed={collapsed}
-                onMobileClose={onMobileClose}
-              />
-              <NavItem
-                icon={<Archive className="w-[18px] h-[18px]" />}
-                label="Archive"
-                isActive={activeFilters.has('archive')}
-                onClick={() => toggleFilter('archive')}
-                collapsed={collapsed}
-                onMobileClose={onMobileClose}
-              />
+            {/* Collections Section */}
+            <div>
+              {!collapsed && (
+                <button
+                  onClick={() => setCollectionsExpanded(!collectionsExpanded)}
+                  className="flex items-center justify-between w-full px-3 py-2 text-xs font-semibold text-surface-400 uppercase tracking-wider hover:text-surface-600 dark:hover:text-surface-300 transition-colors"
+                >
+                  <span>Collections</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${collectionsExpanded ? '' : '-rotate-90'}`} />
+                </button>
+              )}
+              {(collectionsExpanded || collapsed) && (
+                <div className="mt-1 space-y-0.5 animate-fade-in">
+                  <NavItem
+                    icon={<FolderOpen className="w-[18px] h-[18px]" />}
+                    label="Reading"
+                    isActive={activeFilters.has('reading')}
+                    onClick={() => toggleFilter('reading')}
+                    collapsed={collapsed}
+                    onMobileClose={onMobileClose}
+                  />
+                  <NavItem
+                    icon={<Archive className="w-[18px] h-[18px]" />}
+                    label="Archive"
+                    isActive={activeFilters.has('archive')}
+                    onClick={() => toggleFilter('archive')}
+                    collapsed={collapsed}
+                    onMobileClose={onMobileClose}
+                  />
+                </div>
+              )}
             </div>
-          )}
-        </div>
+          </>
+        )}
 
         {/* Divider */}
         <div className="my-4 h-px bg-surface-100 dark:bg-surface-800" />
