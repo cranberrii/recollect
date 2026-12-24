@@ -16,8 +16,8 @@ call and should not change between visits.
 
 - **Store links in a table.** Rejected: every add, edit or delete would have to
   update other bookmarks' links, and a missed update leaves stale ones. Accounts
-  are capped at 250 bookmarks (about 31,000 pairs), and comparing 250 vectors
-  took about 12 ms in a local test.
+  are capped at 250 bookmarks (about 31,000 pairs), and the Postgres function
+  took about 0.3 seconds at that cap in a local test.
 - **Compute links in the browser.** Rejected: row-level security gives browsers
   no access to `bookmark_embeddings`, and sending 250 vectors of 1,536 numbers
   to the page would be wasteful.

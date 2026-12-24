@@ -3,7 +3,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import bookmarks, search
+from app.api.v1 import bookmarks, graph, search
 from app.core.config import settings
 
 logging.basicConfig(level=logging.INFO)
@@ -32,3 +32,4 @@ async def health_check():
 # Include routers
 app.include_router(bookmarks.router, prefix="/api/v1/bookmarks", tags=["bookmarks"])
 app.include_router(search.router, prefix="/api/v1/search", tags=["search"])
+app.include_router(graph.router, prefix="/api/v1/graph", tags=["graph"])

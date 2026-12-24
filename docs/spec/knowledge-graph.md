@@ -1,6 +1,6 @@
 # Spec: Knowledge Graph page
 
-**Status:** approved design, not built
+**Status:** built, not released
 
 A dashboard page that shows a user's bookmarks as a graph, so they can see the
 themes in what they saved and what connects those themes.
@@ -167,6 +167,10 @@ and dark mode, and using only the keyboard.
 1. Check for duplicate embeddings, then apply the migration.
 2. Deploy the backend, then the web app.
 3. Run the backfill: dry run, then `--apply`.
+
+Merging to `master` deploys both services automatically, so apply the migration
+before merging. The backfill uses the `LLM_MODEL` in `backend/.env`; set it to the
+production model for this run so old and new bookmarks are classified alike.
 
 The migration goes first because the new backend writes to `topic`. Until the
 backfill runs, existing bookmarks show as "Other".

@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server';
+import { getCategoryCounts } from '@/lib/category-counts';
 import { redirect } from 'next/navigation';
 import { DashboardLayout } from '@/components/dashboard';
 import { QuickStats } from '@/components/dashboard/quick-stats';
@@ -59,29 +60,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: { 
     .gt('created_at', twoWeeksAgo.toISOString())
     .lte('created_at', oneWeekAgo.toISOString());
 
-  // Fetch category counts for sidebar
-  const { data: categoryData } = await supabase
-    .from('bookmark_categories')
-    .select(`
-      categories (
-        name
-      )
-    `);
-
-  // Calculate category counts
-  const categoryCounts: Record<string, number> = {};
-  categoryData?.forEach((item: { categories: { name: string } | { name: string }[] | null }) => {
-    const categories = item.categories;
-    // Handle both single object and array cases
-    const name = Array.isArray(categories) ? categories[0]?.name : categories?.name;
-    if (name) {
-      categoryCounts[name] = (categoryCounts[name] || 0) + 1;
-    }
-  });
-
-  const categories = Object.entries(categoryCounts)
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count);
+  const categories = await getCategoryCounts(supabase);
 
   const stats = {
     totalBookmarks: totalBookmarks ?? 0,
