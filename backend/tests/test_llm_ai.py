@@ -64,6 +64,8 @@ class TestEnrichBookmark:
 
         assert result.topic == expected
         request = mock_client.chat.completions.create.call_args.kwargs
+        # Models may not see the schema, so the prompt must list the topics too.
+        assert all(topic in request["messages"][0]["content"] for topic in TOPICS)
         schema = request["response_format"]["json_schema"]["schema"]
         assert schema["properties"]["topic"]["enum"] == TOPICS
         assert "topic" in schema["required"]

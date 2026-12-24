@@ -19,24 +19,27 @@ client = AsyncOpenAI(
 # The only definition of the topic list, in display order (docs/adr/0002).
 # After changing it, reassign existing bookmarks: scripts/backfill_topics.py --all
 OTHER_TOPIC = "Other"
-TOPICS = [
-    "Agents & tool use",
-    "Models, architecture & inference",
-    "Evaluation & benchmarking",
-    "Training & reinforcement learning",
-    "Context, memory & retrieval",
-    "Safety, security & compliance",
-    "Infrastructure & hardware",
-    "Software engineering & dev tools",
-    "Business, finance & industry",
-    "General AI / ML",
-    OTHER_TOPIC,
-]
+TOPIC_GUIDE = {
+    "Agents & tool use": "building or running AI agents: harnesses, orchestration, tool calling, coding agents",
+    "Models, architecture & inference": "how models work or are served: architectures, model releases, inference speed",
+    "Evaluation & benchmarking": "measuring AI quality: evals, benchmarks, graders, LLM judges",
+    "Training & reinforcement learning": "making models better: pre-training, post-training, fine-tuning, RL",
+    "Context, memory & retrieval": "getting information to a model: RAG, embeddings, search, agent memory, long context",
+    "Safety, security & compliance": "AI safety, alignment, security, privacy, regulation",
+    "Infrastructure & hardware": "chips, GPUs, clusters, cloud, data platforms, observability",
+    "Software engineering & dev tools": "programming, databases, APIs and developer tools that are not mainly about AI agents",
+    "Business, finance & industry": "companies, markets, investing, jobs, how organisations adopt technology",
+    "General AI / ML": "AI content that spans several topics above with no main one",
+    OTHER_TOPIC: "not about any of the above",
+}
+TOPICS = list(TOPIC_GUIDE)
 TOPIC_SCHEMA = {"type": "string", "enum": TOPICS}
+# Spelled out in the prompt because models may not see the schema's enum.
 TOPIC_RULE = (
-    "Pick the single most specific topic from the allowed list. "
-    'Use "General AI / ML" only for AI content that no other topic fits, '
-    'and "Other" when nothing fits.'
+    "Pick the one topic that best matches the main subject, using its exact name. "
+    "Judge by what the content is about, not by who wrote it or where it is used: "
+    "evaluating agents is Evaluation & benchmarking.\n"
+    + "\n".join(f"- {name}: {guide}" for name, guide in TOPIC_GUIDE.items())
 )
 
 
